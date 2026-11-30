@@ -4,46 +4,16 @@ import { Highlight } from "@/components/ui/hero-highlight";
 const profile = process.env.NEXT_PUBLIC_PROFILE;
 
 const commonData = {
-  builds: {
-    title: "Initiatives",
-    subline1: "Products & Businesses that solve real problems.",
-    subline2:
-      "From automating job applications to crafting custom software solutions.",
-    items: [
-      {
-        id: "refermate",
-        title: "ReferMate",
-        description:
-          "A SaaS tool that simplifies the referral process by automating outreach workflows and generating context-aware referral and follow-up messages tailored to the company, role, and job description using AI.",
-        href: "https://refermate.novacraftsai.com/",
-        actionText: "See the Tool",
-        gradient: "from-emerald-500/10 via-teal-500/10 to-blue-500/10",
-        image: "/refermate.png",
-      },
-      {
-        id: "novacrafts",
-        title: "NovaCraftsAI",
-        description:
-          "A software studio focused on turning ideas into real systems — spanning web and mobile applications, AI agents and workflow automation.",
-        href: "https://novacraftsai.com/",
-        actionText: "Visit Studio",
-        gradient: "from-orange-500/10 via-amber-500/10 to-red-500/10",
-        image: "/nova-crafts-ai.png",
-      },
-    ],
-  },
   clientProjects: {
     title: "Client Projects.",
     subline1: "Projects I've worked on.",
-    subline2:
-      "From M&A analysis pipelines to enterprise automations.",
+    subline2: "From M&A analysis pipelines to enterprise automations.",
     items: [
       {
         id: "dealclarity",
         name: "DealClarity",
         category: "AI-Powered SaaS · M&A",
-        description:
-          `DealClarity gives independent business buyers a fast, data-backed read on what a company is actually worth before they sign a Letter of Intent.
+        description: `DealClarity gives independent business buyers a fast, data-backed read on what a company is actually worth before they sign a Letter of Intent.
 
           Built a multi-agent AI pipeline that parses uploaded financials to produce normalized EBITDA, blended valuation multiples, and DSCR feasibility checks — turning a multi-week diligence process into a report generated in minutes.`,
         technologies: [],
@@ -57,8 +27,7 @@ const commonData = {
         id: "remember-press",
         name: "Remember Press",
         category: "AI-Assisted Writing Platform",
-        description:
-          `Remember Press is an AI-powered writing platform that helps users transform raw thoughts and notes into structured books. 
+        description: `Remember Press is an AI-powered writing platform that helps users transform raw thoughts and notes into structured books. 
           
           The system uses LLMs to refine, organize, and expand personal writing while maintaining the user's original voice.`,
         technologies: [
@@ -79,8 +48,7 @@ const commonData = {
         id: "afm",
         name: "Asia Forex Mentor",
         category: "AI Automation & Workflows",
-        description:
-          `AFM is a coaching organisation that specialized in Forex-trading. 
+        description: `AFM is a coaching organisation that specialized in Forex-trading. 
           
           We helped them build several AI-powered automation workflows to support lead generation, outreach, SEO-driven content updates, and customer support using n8n and LLMs.`,
         technologies: ["n8n", "OpenAI", "Python", "Render"],
@@ -94,8 +62,7 @@ const commonData = {
         id: "disability-dynamics",
         name: "Disability Dynamics",
         category: "Web Platform · Accessibility",
-        description:
-          `Disability Dynamics is independent living space provider for specially abled people. 
+        description: `Disability Dynamics is independent living space provider for specially abled people. 
           
           We designed and developed an accessibility-first and SEO optimized marketing page which is optimized for higher conversion rates and special focus on clarity, compliance, and real-world usability.`,
         technologies: ["Next.js", "TypeScript", "Prisma"],
@@ -109,8 +76,7 @@ const commonData = {
         id: "yash-bikes",
         name: "Yash Bikes",
         category: "E-commerce",
-        description:
-          `Yash Bikes is a hyperlocal bike rental company based in Pune. 
+        description: `Yash Bikes is a hyperlocal bike rental company based in Pune. 
           
           We helped them build a custom marketing platform which helped them boost their online sales, and service bookings through a single, streamlined system.`,
         technologies: ["Next.js", "Stripe", "Prisma", "PostgreSQL"],
@@ -136,16 +102,16 @@ const commonData = {
         label: "Email",
       },
       {
+        id: "github",
+        label: "GitHub",
+      },
+      {
         id: "twitter",
         label: "Twitter / X",
       },
       {
         id: "linkedin",
         label: "LinkedIn",
-      },
-      {
-        id: "github",
-        label: "GitHub",
       },
     ],
   },
@@ -156,8 +122,8 @@ const himanshuData = {
   fullName: "Himanshu Jaroli",
   title: "Building & shipping\nreal-world products.",
   siteUrl: "https://himanshujaroli.novacraftsai.com",
-  currentCompany: "RapidStart",
-  companyUrl: "https://www.rapidstart.net/",
+  currentCompany: "TCS",
+  companyUrl: "https://www.tcs.com/",
   calLink: "https://cal.com/himanshu-jaroli-cjbeah/30min",
   resume: "/resume/himanshu.pdf",
   email: "jaroli.himanshu.work@gmail.com",
@@ -171,7 +137,7 @@ const himanshuData = {
   navigation: [
     { label: "Initiatives", href: "/initiatives" },
     { label: "Client Projects", href: "/client-projects" },
-    { label: "Changelog", href: "/changelog" },
+    { label: "Journey", href: "/journey" },
     { label: "Contact", href: "/contact" },
   ],
   home: {
@@ -188,22 +154,25 @@ const himanshuData = {
       <span>
         Currently building{" "}
         <Link
-          href="https://refermate.novacraftsai.com/"
+          href="https://dealclarity.ai/"
           className="hover:opacity-80 transition-opacity"
+          target="_blank"
         >
-          <Highlight className="text-foreground">ReferMate</Highlight>
+          <Highlight className="text-foreground">DealClarity</Highlight>
         </Link>{" "}
         and{" "}
         <Link
-          href="https://novacraftsai.com/"
+          href="https://refermate.novacraftsai.com/"
           className="hover:opacity-80 transition-opacity"
+          target="_blank"
         >
-          <Highlight className="text-foreground">NovaCraftsAI</Highlight>
+          <Highlight className="text-foreground">ReferMate</Highlight>
         </Link>
         , while engineering production systems at{" "}
         <Link
           href="https://www.tcs.com/"
           className="hover:opacity-80 transition-opacity"
+          target="_blank"
         >
           <Highlight className="text-foreground">TCS</Highlight>
         </Link>
@@ -215,76 +184,63 @@ const himanshuData = {
       text: "Let's connect",
     },
   },
+  builds: {
+    title: "Initiatives",
+    subline1: "Products & Businesses that solve real problems.",
+    subline2: "Crafting software solutions that can create positive impact",
+    items: [
+      {
+        id: "refermate",
+        title: "ReferMate",
+        description:
+          "A SaaS tool that simplifies the referral process by automating outreach workflows and generating context-aware referral and follow-up messages tailored to the company, role, and job description using AI.",
+        href: "https://refermate.novacraftsai.com/",
+        actionText: "See the Tool",
+        gradient: "from-emerald-500/10 via-teal-500/10 to-blue-500/10",
+        image: "/refermate.png",
+      },
+    ],
+  },
   writings: {
     title: null,
     subline1: null,
     subline2: null,
     items: null,
   },
-  changelog: {
-    title: "Changelog.",
+  journey: {
+    title: "Journey.",
     subline1: "My professional journey.",
     subline2: "Full-time roles, career milestones and everything in between.",
     items: [
       {
+        id: "dealclarity",
+        type: "experience",
+        title: "Client Project · Founding Engineer",
+        company: "DealClarity",
+        logo: "/logos/dealclarity.png",
+        duration: "Apr 2026 - Present",
+        description:
+          "An AI due-diligence platform for small-business buyers that turns months of financial review into a ten-minute report, now trusted by 50+ clients.",
+      },
+      {
         id: "toptal",
         type: "experience",
-        title: "Software Engineer",
+        title: "Software Engineering Developer",
         company: "Toptal",
         logo: "/logos/toptal.svg",
         duration: "Mar 2026 - Present",
-        description:
-          "Partnered with global clients and distributed teams to architect and deliver high-impact, scalable software solutions across diverse product initiatives.",
         toptalBadge: true,
       },
       {
-        id: "tcs-pe",
+        id: "tcs",
         type: "experience",
         title: "Product Engineer",
         company: "Tata Consultancy Services",
         logo: "/logos/tcs.png",
-        duration: "Dec 2023 - Present",
+        duration: "Aug 2022 - Present",
         description:
-          "Developed enterprise SaaS platform for Product Delivery and talent engagement, engineering interactive AI workbenches, in-browser code editors, and RAG-based agents capable of assisting complex user workflows.",
-        awards: ["Young Innovator"],
-      },
-      {
-        id: "novacrafts",
-        type: "experience",
-        title: "Co-Founder",
-        company: "NovaCrafts.AI",
-        logo: "/logos/novacraftsai.png",
-        duration: "Nov 2025 - Present",
-        description:
-          "Co-founded a custom software agency driving technical strategy and end-to-end delivery for client solutions and internal ventures, ranging from rapid MVP development to full-scale application architectures.",
-      },
-      {
-        id: "rapidstart",
-        type: "experience",
-        title: "Software Development Engineer 2",
-        company: "Rapidstart Pty. Ltd.",
-        logo: "/logos/rapidstart.svg",
-        duration: "Mar 2025 - Oct 2025",
-        description:
-          "Engineered AI powered ecosystems for orchestrating dynamic task chaining, Voice calling Agents and vision-based autonomous systems capable of executing complex computer operations.",
-        testimonials: [
-          {
-            name: "Mo Hassan",
-            content:
-              "Himanshu is a focused engineer who consistently delivers complex technical requirements with minimal supervision. He successfully took ownership of our multi-agent infrastructure, scaling our AI phone backend to handle over 10k+ monthly calls.",
-          },
-        ],
-      },
-      {
-        id: "tcs-se",
-        type: "experience",
-        title: "Software Engineer",
-        company: "Tata Consultancy Services",
-        logo: "/logos/tcs.png",
-        duration: "Aug 2022 - Nov 2023",
-        description:
-          "Engineered a low-code development platform and custom VS Code extension ecosystem capable of transforming high-level user intent into full-stack digital experiences.",
-        awards: ["Start performer of the month"],
+          "An enterprise OS running across 4 enterprises powered with AI workflows cutting job execution time by 65%.",
+        awards: ["Young Innovator", "Star performer of the month"],
         testimonials: [
           {
             name: "Rohan Hirekerur",
@@ -294,9 +250,76 @@ const himanshuData = {
         ],
       },
       {
+        id: "novacrafts",
+        type: "experience",
+        title: "Co-founder & Founding Engineer",
+        company: "NovaCrafts.AI",
+        logo: "/logos/novacraftsai.png",
+        duration: "Nov 2025 - Present",
+        description:
+          "A software agency building AI products for clients and its own ventures keeping innovation at the forefront.",
+      },
+      {
+        id: "refermate",
+        type: "experience",
+        title: "Product",
+        company: "ReferMate",
+        logo: "/logos/refermate.png",
+        duration: "2025",
+      },
+      {
+        id: "remember-press",
+        type: "experience",
+        title: "Client Project",
+        company: "Remember Press",
+        logo: "/logos/remember-press.png",
+        duration: "2025",
+      },
+      {
+        id: "afm",
+        type: "experience",
+        title: "Client Project",
+        company: "Asia Forex Mentor",
+        logo: "/logos/afm.png",
+        duration: "2024",
+      },
+      {
+        id: "rapidstart",
+        type: "experience",
+        title: "Product Engineer",
+        company: "Rapidstart Pty. Ltd.",
+        logo: "/logos/rapidstart.svg",
+        duration: "Mar 2025 - Oct 2025",
+        description:
+          "An AI agent platform whose phone agents handle 10,000+ calls a month, alongside vision agents that operate computers on their own.",
+        testimonials: [
+          {
+            name: "Mo Hassan",
+            content:
+              "Himanshu is a focused engineer who consistently delivers complex technical requirements with minimal supervision. He successfully took ownership of our multi-agent infrastructure and built it for production deployment",
+          },
+        ],
+      },
+      {
+        id: "disability-dynamics",
+        type: "experience",
+        title: "Client Project",
+        company: "Disability Dynamics",
+        logo: "/logos/disability-dynamics.png",
+        duration: "2024",
+      },
+      {
+        id: "yash-bikes",
+        type: "experience",
+        title: "Client Project",
+        company: "Yash Bikes",
+        logo: "/logos/yash-bikes.png",
+        duration: "2024",
+      },
+      {
         id: "bharati",
         type: "education",
-        title: "Computer Science and Business Systems",
+        title: "Bachelors Degree · Computer Science and Business Systems",
         university: "Bharati Vidyapeeth University",
         logo: "/logos/bvp.png",
         duration: "Jul 2018 - Aug 2022",
@@ -310,8 +333,6 @@ const himanshuData = {
         company: "Tata Consultancy Services",
         logo: "/logos/tcs.png",
         duration: "Jun 2021 - Aug 2021",
-        description:
-          "Contributed to full-stack development projects, learned industry best practices, and collaborated with cross-functional teams.",
       },
       {
         id: "humaps-intern",
@@ -320,8 +341,6 @@ const himanshuData = {
         company: "Humaps",
         logo: "/logos/humaps.png",
         duration: "Jan 2021 - Mar 2021",
-        description:
-          "Developed responsive web interfaces, intuitive user experiences and suite of Rest APIs to support a hyperlocal e-commerce platform.",
         testimonials: [
           {
             name: "Anup Routray",
@@ -350,7 +369,7 @@ const sahilData = {
   navigation: [
     { label: "Initiatives", href: "/initiatives" },
     { label: "Projects", href: "/client-projects" },
-    { label: "Changelog", href: "/changelog" },
+    { label: "Journey", href: "/journey" },
     { label: "Writings", href: "/writings" },
     { label: "Contact", href: "/contact" },
   ],
@@ -399,8 +418,36 @@ const sahilData = {
       text: "Let's connect",
     },
   },
-  changelog: {
-    title: "Changelog.",
+  builds: {
+    title: "Initiatives",
+    subline1: "Products & Businesses that solve real problems.",
+    subline2:
+      "From automating job applications to crafting custom software solutions.",
+    items: [
+      {
+        id: "refermate",
+        title: "ReferMate",
+        description:
+          "A SaaS tool that simplifies the referral process by automating outreach workflows and generating context-aware referral and follow-up messages tailored to the company, role, and job description using AI.",
+        href: "https://refermate.novacraftsai.com/",
+        actionText: "See the Tool",
+        gradient: "from-emerald-500/10 via-teal-500/10 to-blue-500/10",
+        image: "/refermate.png",
+      },
+      {
+        id: "novacrafts",
+        title: "NovaCraftsAI",
+        description:
+          "A software studio focused on turning ideas into real systems — spanning web and mobile applications, AI agents and workflow automation.",
+        href: "https://novacraftsai.com/",
+        actionText: "Visit Studio",
+        gradient: "from-orange-500/10 via-amber-500/10 to-red-500/10",
+        image: "/nova-crafts-ai.png",
+      },
+    ],
+  },
+  journey: {
+    title: "Journey.",
     subline1: "My professional journey.",
     subline2: "Full-time roles and career milestones.",
     items: [

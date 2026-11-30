@@ -13,15 +13,15 @@ const componentMap: Record<string, FC<{ log: any }>> = {
   education: EducationDetails,
 };
 
-export default function ChangelogPage() {
+export default function JourneyPage() {
   return (
     <ContentLayout
-      title={data.changelog.title}
-      subline1={data.changelog.subline1}
-      subline2={data.changelog.subline2}
+      title={data.journey.title}
+      subline1={data.journey.subline1}
+      subline2={data.journey.subline2}
     >
       <div className="space-y-8 sm:space-y-10 md:space-y-12 pb-16 pt-2 md:pt-0">
-        {data.changelog.items.map((log: any, index: number) => {
+        {data.journey.items.map((log: any, index: number) => {
           const Comp = componentMap[log.type];
 
           return (
