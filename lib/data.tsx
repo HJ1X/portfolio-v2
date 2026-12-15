@@ -362,7 +362,7 @@ const sahilData = {
   companyUrl: "https://www.hsbc.com/",
   calLink: "https://cal.com/sahil-gupta-7/15min?overlayCalendar=true",
   resume:
-    "https://drive.google.com/file/d/1qc61Ic-1tLIaUeBwncEAFgNnyvWdjGvy/view?usp=sharing",
+    "https://drive.google.com/file/d/1fpUM5bvy70Jla1CGCyScCrfYKuMlumTF/view?usp=sharing",
   image: "/sahil.png",
   email: "sahilhsgupta7@gmail.com",
   logo: "/sahil-fav.png",
@@ -392,22 +392,25 @@ const sahilData = {
       <span>
         Currently building{" "}
         <Link
-          href="https://refermate.novacraftsai.com/"
+          href="https://dealclarity.ai/"
           className="hover:opacity-80 transition-opacity"
+          target="_blank"
         >
-          <Highlight className="text-foreground">ReferMate</Highlight>
+          <Highlight className="text-foreground">DealClarity</Highlight>
         </Link>{" "}
         and{" "}
         <Link
-          href="https://novacraftsai.com/"
+          href="https://refermate.novacraftsai.com/"
           className="hover:opacity-80 transition-opacity"
+          target="_blank"
         >
-          <Highlight className="text-foreground">NovaCraftsAI</Highlight>
+          <Highlight className="text-foreground">ReferMate</Highlight>
         </Link>
         , while engineering production systems at{" "}
         <Link
           href="https://www.hsbc.com/"
           className="hover:opacity-80 transition-opacity"
+          target="_blank"
         >
           <Highlight className="text-foreground">HSBC</Highlight>
         </Link>
@@ -589,9 +592,93 @@ const sahilData = {
   },
 } as const;
 
+// Startup / VC-backed remote variant of Sahil's profile: same base as
+// `sahilData`, with a Himanshu-style journey (Toptal badge, NovaCrafts,
+// client work) on top of the full-time roles.
+const [hsbcLog, tcsLog, capgeminiLog] = sahilData.journey.items;
+
+const sahilStartupData = {
+  ...sahilData,
+  resume:
+    "https://drive.google.com/file/d/1YRGPnYk_Z_5REMnLR7UADK9e8IFPXo8u/view?usp=sharing",
+  toptalUrl: "https://www.toptal.com/developers/resume/sahil-gupta1",
+  journey: {
+    ...sahilData.journey,
+    subline2: "Full-time roles, career milestones and everything in between.",
+    items: [
+      {
+        id: "dealclarity",
+        type: "experience",
+        title: "Client Project · Founding Engineer",
+        company: "DealClarity",
+        logo: "/logos/dealclarity.png",
+        duration: "Apr 2026 - Present", // TODO: confirm dates
+        description:
+          "An AI due-diligence platform for small-business buyers that turns months of financial review into a ten-minute report.",
+      },
+      {
+        id: "toptal",
+        type: "experience",
+        title: "Software Engineering Developer",
+        company: "Toptal",
+        logo: "/logos/toptal.svg",
+        duration: "Mar 2026 - Present", // TODO: confirm dates
+        toptalBadge: true,
+      },
+      hsbcLog,
+      {
+        id: "novacrafts",
+        type: "experience",
+        title: "Co-founder & Founding Engineer",
+        company: "NovaCrafts.AI",
+        logo: "/logos/novacraftsai.png",
+        duration: "Nov 2025 - Present",
+        description:
+          "A software agency building AI products for clients and its own ventures keeping innovation at the forefront.",
+      },
+      {
+        id: "refermate",
+        type: "experience",
+        title: "Product",
+        company: "ReferMate",
+        logo: "/logos/refermate.png",
+        duration: "2025",
+      },
+      {
+        id: "remember-press",
+        type: "experience",
+        title: "Client Project",
+        company: "Remember Press",
+        logo: "/logos/remember-press.png",
+        duration: "2025",
+      },
+      {
+        id: "afm",
+        type: "experience",
+        title: "Client Project",
+        company: "Asia Forex Mentor",
+        logo: "/logos/afm.png",
+        duration: "2024",
+      },
+      {
+        id: "yash-bikes",
+        type: "experience",
+        title: "Client Project",
+        company: "Yash Bikes",
+        logo: "/logos/yash-bikes.png",
+        duration: "2024",
+      },
+      tcsLog,
+      capgeminiLog,
+    ],
+  },
+} as const;
+
 export let data: any;
 if (profile === "HIMANSHU") {
   data = { ...commonData, ...himanshuData };
+} else if (profile === "SAHIL_STARTUP") {
+  data = { ...commonData, ...sahilStartupData };
 } else {
   data = { ...commonData, ...sahilData };
 }

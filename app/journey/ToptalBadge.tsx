@@ -1,7 +1,9 @@
 import Link from "next/link";
+import { data } from "@/lib/data";
 import styles from "./ToptalBadge.module.css";
 
-const TOPTAL_PROFILE_URL =
+const TOPTAL_PROFILE_URL: string =
+  data.toptalUrl ??
   "https://www.toptal.com/developers/resume/himanshu-jaroli#DaRyY3";
 
 const ToptalBadge = () => {
