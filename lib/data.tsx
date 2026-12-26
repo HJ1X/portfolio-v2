@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Highlight } from "@/components/ui/hero-highlight";
+import { toCorporate } from "@/lib/corporate";
 
 const profile = process.env.NEXT_PUBLIC_PROFILE;
 
@@ -136,7 +137,7 @@ const himanshuData = {
   },
   navigation: [
     { label: "Initiatives", href: "/initiatives" },
-    { label: "Client Projects", href: "/client-projects" },
+    { label: "Client Projects", href: "/projects" },
     { label: "Journey", href: "/journey" },
     { label: "Contact", href: "/contact" },
   ],
@@ -368,7 +369,7 @@ const sahilData = {
   logo: "/sahil-fav.png",
   navigation: [
     { label: "Initiatives", href: "/initiatives" },
-    { label: "Projects", href: "/client-projects" },
+    { label: "Projects", href: "/projects" },
     { label: "Journey", href: "/journey" },
     { label: "Writings", href: "/writings" },
     { label: "Contact", href: "/contact" },
@@ -674,12 +675,56 @@ const sahilStartupData = {
   },
 } as const;
 
+// Indian corporate variant of Himanshu's profile: same base as `himanshuData`,
+// without the Toptal, NovaCrafts and Rapidstart roles.
+const HIDDEN_CORPORATE_ROLES: readonly string[] = [
+  "toptal",
+  "novacrafts",
+  "rapidstart",
+];
+
+const himanshuCorporateData = {
+  ...himanshuData,
+  ...toCorporate(commonData, himanshuData.navigation),
+  siteUrl: "https://himanshu.novacraftsai.com",
+  resume: "/resume/himanshu-jaroli.pdf",
+  journey: {
+    ...himanshuData.journey,
+    items: himanshuData.journey.items
+      .filter((log) => !HIDDEN_CORPORATE_ROLES.includes(log.id))
+      .map((log) => {
+        if (log.id === "dealclarity") {
+          return {
+            ...log,
+            title: "Project",
+            description: log.description.replace("50+ clients", "50+ users"),
+          };
+        }
+        const isSideWork =
+          log.title === "Client Project" || log.title === "Product";
+        return isSideWork ? { ...log, title: "Project" } : log;
+      }),
+  },
+} as const;
+
+// Sahil's Indian corporate variant (the default) leaves out NovaCrafts.
+const sahilCorporateData = {
+  ...sahilData,
+  ...toCorporate(commonData, sahilData.navigation),
+  builds: {
+    ...sahilData.builds,
+    items: sahilData.builds.items.filter((item) => item.id !== "novacrafts"),
+  },
+} as const;
+
 export let data: any;
 if (profile === "HIMANSHU") {
   data = { ...commonData, ...himanshuData };
+} else if (profile === "HIMANSHU_CORPORATE") {
+  data = { ...commonData, ...himanshuCorporateData };
 } else if (profile === "SAHIL_STARTUP") {
   data = { ...commonData, ...sahilStartupData };
 } else {
-  data = { ...commonData, ...sahilData };
+  data = { ...commonData, ...sahilCorporateData };
 }
 export type SiteData = typeof data;

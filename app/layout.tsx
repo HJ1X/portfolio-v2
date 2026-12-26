@@ -12,7 +12,7 @@ const inter = Plus_Jakarta_Sans({
 });
 
 const title =
-  process.env.NEXT_PUBLIC_PROFILE === "HIMANSHU"
+  data.fullName === "Himanshu Jaroli"
     ? "Himanshu Jaroli - Software Engineer"
     : "Sahil Gupta - Full Stack Developer";
 const description =
